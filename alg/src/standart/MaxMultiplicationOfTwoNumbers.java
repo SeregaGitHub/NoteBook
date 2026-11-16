@@ -4,6 +4,8 @@ import java.io.*;
 import java.util.Arrays;
 
 public class MaxMultiplicationOfTwoNumbers {
+// Дан список, заполненный произвольными целыми числами.
+// Найдите в этом списке два числа, произведение которых максимально.
     public static void main(String[] args) throws IOException {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
              BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out))) {

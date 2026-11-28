@@ -1,8 +1,6 @@
 import java.io.*;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class Example {
@@ -97,6 +95,17 @@ public class Example {
                 .collect(Collectors.toSet());
     }
 
+    private static Map<String, Integer> readWordsToMap(BufferedReader reader) {
+        return reader.lines()
+                .flatMap(line -> Arrays.stream(line.trim().split("\\s+")))
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toMap(
+                        Function.identity(),   // ключ — само слово
+                        s -> 1,          // начальное значение
+                        Integer::sum           // что делать при дубликате
+                ));
+    }
+
     private static List<Integer> readList(BufferedReader reader) throws IOException {
         String str = reader.readLine();
         StringBuilder builder = new StringBuilder();
@@ -120,6 +129,9 @@ public class Example {
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
     }
+
+    int[] newN = {-1, -1, 0, 1, 1, 1, 0, -1};
+    int[] newM = {0, 1, 1, 1, 0, -1, -1, -1};
 
     enum VertexState {
         WHITE,

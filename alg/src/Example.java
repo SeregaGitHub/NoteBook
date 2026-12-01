@@ -133,6 +133,9 @@ public class Example {
     int[] newN = {-1, -1, 0, 1, 1, 1, 0, -1};
     int[] newM = {0, 1, 1, 1, 0, -1, -1, -1};
 
+    int[] newNArr = {-1, 0, 1, 0};
+    int[] newMArr = {0, 1, 0, -1};
+
     enum VertexState {
         WHITE,
         GRAY,
